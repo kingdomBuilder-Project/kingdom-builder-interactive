@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>킹덤 빌더: 행동의 원리</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Neutral Palette -->
+    <!-- Application Structure Plan: The SPA is structured thematically to guide the user from a hook to a deep, interactive comparison, and finally to a conclusion. It starts with a Hero section (the core question), an Intro (setting up the two viewpoints), an Interactive Comparison section (user-driven exploration of themes via clickable buttons and side-by-side cards), a Synthesis section (summarizing the shift in perspective), and a final CTA. This structure was chosen over a linear slide format to foster active user engagement and highlight the core comparative message, which is ideal for the intellectually curious target audience. -->
+    <!-- Visualization & Content Choices: Report Info: Contrasting views on 'action'. Goal: Compare. Viz/Presentation: Interactive side-by-side cards. Interaction: User clicks a theme button (e.g., 'Purpose'), and JS dynamically updates the content of the 'Worldly Wisdom' and 'Kingdom Builder' cards. Justification: This is more engaging than static slides and makes the comparison explicit and easy to grasp. Library/Method: Vanilla JS for interaction, Tailwind CSS for layout. CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #F8F7F4;
+            color: #3D352E;
+        }
+        .active-tab {
+            background-color: #A0522D !important;
+            color: #FFFFFF !important;
+            font-weight: 700;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-8 md:py-16">
+
+        <!-- Hero Section -->
+        <header class="text-center mb-12 md:mb-20">
+            <h1 class="text-4xl md:text-6xl font-bold text-amber-900 mb-4">행동만이 답일까?</h1>
+            <p class="text-lg md:text-xl text-gray-600">세상의 성공 공식에 지친 당신에게, 《킹덤 빌더》가 던지는 질문</p>
+        </header>
+
+        <!-- Introduction Section -->
+        <section class="max-w-3xl mx-auto text-center mb-12 md:mb-20">
+            <h2 class="text-2xl font-bold mb-4">"행동하지 않으면 아무것도 바뀌지 않는다."</h2>
+            <p class="text-gray-700 mb-6">
+                이 문장은 우리를 잠에서 깨우는 강력한 알람과 같습니다. 무기력에 빠진 이들에게 용기를 주고, 변화를 위한 첫 동력을 제공한다는 점에서 매우 가치 있습니다.
+                그러나 《킹덤 빌더》는 여기서 한 걸음 더 나아가, 더 근본적인 질문을 던집니다.
+            </p>
+            <div class="flex justify-center items-center space-x-4 text-amber-800 font-semibold">
+                <span>누구를 위해?</span>
+                <span class="text-gray-300">|</span>
+                <span>무슨 힘으로?</span>
+                <span class="text-gray-300">|</span>
+                <span>어디를 향해?</span>
+            </div>
+        </section>
+
+        <!-- Interactive Comparison Section -->
+        <main class="bg-white/60 rounded-2xl shadow-lg p-6 md:p-10 mb-12 md:mb-20">
+            <div class="text-center mb-8">
+                <h3 class="text-2xl md:text-3xl font-bold text-amber-900 mb-2">관점의 재설계</h3>
+                <p class="text-gray-600">아래 주제를 선택하여 '세상의 지혜'와 '킹덤 빌더의 응답'을 비교해보세요.</p>
+            </div>
+
+            <!-- Theme Selector -->
+            <div id="theme-selector" class="flex flex-wrap justify-center gap-2 md:gap-4 mb-8">
+                <button data-theme="source" class="tab-button px-4 py-2 text-sm md:text-base bg-white rounded-full shadow-sm hover:bg-amber-800 hover:text-white transition-colors duration-300">행동의 주체</button>
+                <button data-theme="purpose" class="tab-button px-4 py-2 text-sm md:text-base bg-white rounded-full shadow-sm hover:bg-amber-800 hover:text-white transition-colors duration-300">행동의 목적</button>
+                <button data-theme="basis" class="tab-button px-4 py-2 text-sm md:text-base bg-white rounded-full shadow-sm hover:bg-amber-800 hover:text-white transition-colors duration-300">행동의 근거</button>
+                <button data-theme="failure" class="tab-button px-4 py-2 text-sm md:text-base bg-white rounded-full shadow-sm hover:bg-amber-800 hover:text-white transition-colors duration-300">실패의 의미</button>
+            </div>
+
+            <!-- Comparison Cards -->
+            <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+                <div id="world-card" class="bg-gray-50 rounded-xl p-6 transition-all duration-300">
+                    <h4 class="font-bold text-xl mb-4 text-gray-700">세상의 지혜 🌍</h4>
+                    <div id="world-content">
+                        <p class="text-gray-600">주제를 선택해주세요.</p>
+                    </div>
+                </div>
+                <div id="kingdom-card" class="bg-amber-50 rounded-xl p-6 transition-all duration-300 border border-amber-200">
+                    <h4 class="font-bold text-xl mb-4 text-amber-900">킹덤 빌더의 응답 🙏</h4>
+                    <div id="kingdom-content">
+                         <p class="text-amber-800">주제를 선택해주세요.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Synthesis Section -->
+        <section class="text-center mb-12 md:mb-20">
+             <h3 class="text-2xl md:text-3xl font-bold text-amber-900 mb-8">고독한 싸움에서 즐거운 동행으로</h3>
+            <div class="max-w-2xl mx-auto flex items-center justify-center space-x-4 md:space-x-8">
+                <div class="text-right">
+                    <p class="font-semibold text-gray-500">From</p>
+                    <p class="text-lg md:text-xl">나를 증명하기 위한<br>고독한 싸움</p>
+                </div>
+                <div class="text-3xl md:text-5xl text-amber-400 font-light">→</div>
+                 <div class="text-left">
+                    <p class="font-semibold text-amber-700">To</p>
+                    <p class="text-lg md:text-xl">나를 사랑하시는 분과<br>함께 걷는 즐거운 동행</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Question Section -->
+        <section class="max-w-3xl mx-auto text-center bg-white/60 rounded-2xl shadow-lg p-8 md:p-12">
+            <h3 class="text-2xl md:text-3xl font-bold text-amber-900 mb-4">지금, 당신의 행동은</h3>
+            <p class="text-xl md:text-2xl text-gray-700 mb-2">
+                '나의 왕국'을 건설하고 있나요?
+            </p>
+            <p class="text-lg text-gray-500 mb-4">아니면</p>
+            <p class="text-xl md:text-2xl text-amber-800 font-semibold">
+                '하나님 나라'를 건설하고 있나요?
+            </p>
+        </section>
+
+
+    </div>
+
+    <footer class="text-center py-8">
+        <p class="text-gray-600">행동을 넘어, '거룩한 동역'으로.</p>
+        <p class="text-gray-500 text-sm mt-1">킹덤 빌더의 지혜가 더 궁금하다면, 인스타그램에서 만나보세요.</p>
+    </footer>
+
+    <script>
+        const contentData = {
+            source: {
+                world: {
+                    title: "내 행동이 유일한 열쇠라고 믿는다.",
+                    result: "결과: 성공하면 교만, 실패하면 절망"
+                },
+                kingdom: {
+                    title: "나의 행동은 하나님의 부르심에 대한 '응답'이다.",
+                    result: "결과: 결과로부터 자유, 흔들리지 않는 가치"
+                }
+            },
+            purpose: {
+                world: {
+                    title: "행동의 목적은 '더 나은 나'를 만드는 훈련.",
+                    result: "결과: 새로운 율법주의, 자기계발 중독"
+                },
+                kingdom: {
+                    title: "행동은 하나님께 드리는 예배, 이웃을 향한 섬김.",
+                    result: "결과: 일상이 거룩해지는 기쁨, 지치지 않는 동기"
+                }
+            },
+            basis: {
+                world: {
+                    title: "원하는 자질이 있다면, 이미 가진 '척' 행동하라.",
+                    result: "결과: 위선, 자기기만, 공허함"
+                },
+                kingdom: {
+                    title: "이미 하나님의 자녀라는 '정체성'으로부터 행동하라.",
+                    result: "결과: 내면에서 시작되는 진정한 성품의 변화"
+                }
+            },
+            failure: {
+                world: {
+                    title: "실패란, 성공하지 못하는 '방법'을 또 하나 찾은 것.",
+                    result: "결과: 더 똑똑해짐"
+                },
+                kingdom: {
+                    title: "실패란, 하나님을 더 깊이 만나는 '거룩한 기회'.",
+                    result: "결과: 더 겸손해지고, 더 가까워짐"
+                }
+            }
+        };
+
+        const themeSelector = document.getElementById('theme-selector');
+        const worldContentDiv = document.getElementById('world-content');
+        const kingdomContentDiv = document.getElementById('kingdom-content');
+        const worldCard = document.getElementById('world-card');
+        const kingdomCard = document.getElementById('kingdom-card');
+        const tabButtons = document.querySelectorAll('.tab-button');
+
+        function updateContent(theme) {
+            const data = contentData[theme];
+            
+            worldContentDiv.innerHTML = `
+                <p class="text-lg text-gray-800 font-medium mb-2">${data.world.title}</p>
+                <p class="text-sm text-gray-500">${data.world.result}</p>
+            `;
+            
+            kingdomContentDiv.innerHTML = `
+                <p class="text-lg text-amber-900 font-medium mb-2">${data.kingdom.title}</p>
+                <p class="text-sm text-amber-700">${data.kingdom.result}</p>
+            `;
+
+            worldCard.classList.add('fade-in');
+            kingdomCard.classList.add('fade-in');
+
+            setTimeout(() => {
+                worldCard.classList.remove('fade-in');
+                kingdomCard.classList.remove('fade-in');
+            }, 500);
+        }
+
+        themeSelector.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON') {
+                const selectedTheme = e.target.dataset.theme;
+
+                tabButtons.forEach(button => {
+                    button.classList.remove('active-tab');
+                });
+                e.target.classList.add('active-tab');
+
+                updateContent(selectedTheme);
+            }
+        });
+
+        // Set initial state
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialTheme = 'source';
+            const initialButton = document.querySelector(`button[data-theme="${initialTheme}"]`);
+            initialButton.classList.add('active-tab');
+            updateContent(initialTheme);
+        });
+    </script>
+</body>
+</html>
